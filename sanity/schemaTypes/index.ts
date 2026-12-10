@@ -3,9 +3,10 @@ import { author } from './author'
 import { siteSettings } from './siteSettings'
 import { seo } from './seo'
 import { divider } from './divider'
+import { table, tableRow } from './table'
 import { dualCurrencyMetric } from './dualCurrencyMetric'
 import { dataPillars } from './dataPillars'
 import { cashFlowBreakdown } from './cashFlowBreakdown'
 
-// `table` and `code` come from their plugins in sanity.config.ts.
-export const schemaTypes = [post, author, siteSettings, seo, divider, dualCurrencyMetric, dataPillars, cashFlowBreakdown]
+// `code` comes from its plugin in sanity.config.ts.
+export const schemaTypes = [post, author, siteSettings, seo, divider, table, tableRow, dualCurrencyMetric, dataPillars, cashFlowBreakdown]

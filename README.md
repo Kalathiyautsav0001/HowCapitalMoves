@@ -59,12 +59,13 @@ lib/
 sanity/
   env.ts, lib/client.ts, lib/queries.ts, lib/image.ts
   schemaTypes/                post, author, siteSettings, seo, and the article blocks
+  paste/                      Turns pasted tables and images into real blocks
   studio/Dashboard.tsx        Admin dashboard (counts, recent blogs)
   studio/documentActions.tsx  Archive / Restore, Schedule label, status badges
 scripts/
   run.mjs                     Starts next/sanity so they also trust Windows certificates
   export-samples.mjs          Turns the built-in articles into an import file
-tests/publishing.test.mjs     Checks which blogs the public can see (`npm test`)
+tests/                        Publishing rules, pasting and links (`npm test`)
 sanity.config.ts              Studio config (basePath /studio)
 sanity.cli.ts
 proxy.ts                      Optional Basic Auth in front of /studio
@@ -167,6 +168,8 @@ If `npx sanity login` fails with a certificate error, your antivirus is inspecti
 | Hide, but keep | Menu next to Publish → **Archive**. **Restore from archive** brings it back. |
 | Take offline to rewrite | Menu → **Unpublish**. It becomes a draft. |
 | Remove for good | Menu → **Delete** |
+
+**Pasting from a document or chat:** headings, bold, lists, links and tables come through. The first table row is the header; tick **Last row is a total** inside the table for a bold last row. Table cells hold plain text only. Images upload by themselves when the browser can read them. If one cannot be read, a warning appears and an empty image with its alt text stays in place: open it and upload the file. Readers never see empty images. Plain web addresses become links on the website.
 
 In a Cash-Flow block, each line's **Bar size** sets its width in the auto-drawn Sankey. Upload a **Sankey chart image** to show your own chart instead.
 

@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 import { PILLARS } from '../../lib/pillars'
-import { IMAGE_ACCEPT, checkImage } from './imageRules'
+import { PastePlugin } from '../paste/PastePlugin'
+import { IMAGE_ACCEPT, checkImage, checkImageFile } from './imageRules'
 
 export const post = defineType({
   name: 'post',
@@ -103,6 +104,7 @@ export const post = defineType({
       name: 'body',
       type: 'array',
       group: 'body',
+      components: { portableText: { plugins: PastePlugin } },
       of: [
         defineArrayMember({
           type: 'block',
@@ -136,12 +138,12 @@ export const post = defineType({
             defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
             defineField({ name: 'caption', type: 'string' }),
           ],
-          validation: (r) => r.custom(checkImage),
+          validation: (r) => [r.custom(checkImage), r.custom(checkImageFile).warning()],
         }),
         defineArrayMember({ type: 'dualCurrencyMetric' }),
         defineArrayMember({ type: 'dataPillars' }),
         defineArrayMember({ type: 'cashFlowBreakdown' }),
-        defineArrayMember({ type: 'table', title: 'Table' }),
+        defineArrayMember({ type: 'table' }),
         defineArrayMember({ type: 'code', title: 'Code block', options: { withFilename: true } }),
         defineArrayMember({ type: 'divider' }),
       ],
