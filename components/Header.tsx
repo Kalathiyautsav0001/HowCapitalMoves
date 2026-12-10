@@ -37,12 +37,13 @@ export function TopBar({ settings }: { settings: SiteSettings }) {
 export function Header({ settings }: { settings: SiteSettings }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md supports-[backdrop-filter]:bg-paper/80">
-      <div className="container-site flex h-16 items-stretch gap-6">
+      <div className="container-site flex h-16 items-stretch gap-4">
         <div className="flex items-center">
           <Logo />
         </div>
 
-        <div className="hidden flex-1 items-stretch justify-center lg:flex">
+        <div className="hidden flex-1 items-stretch gap-1.5 lg:flex">
+          <span className="h-5 w-px self-center bg-line" aria-hidden />
           <Suspense fallback={null}>
             <CategoryNav />
           </Suspense>

@@ -22,7 +22,8 @@ export function CategoryNav() {
   const active = useActivePillar()
   return (
     <nav aria-label="Sections" className="h-full">
-      <ul className="flex h-full items-stretch gap-1">
+      {/* Tabular figures widen the spaces between words, so they are off here. */}
+      <ul className="flex h-full items-stretch tracking-[-0.01em] [font-feature-settings:normal] [font-variant-numeric:normal]">
         {OPTIONS.map((opt) => {
           const isActive = active === opt
           return (
@@ -31,7 +32,7 @@ export function CategoryNav() {
                 href={hrefFor(opt)}
                 scroll={false}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex items-center whitespace-nowrap px-2.5 text-[14px] xl:px-3.5 font-medium transition-colors after:absolute after:inset-x-2.5 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:rounded-full after:transition-colors ${
+                className={`relative flex items-center whitespace-nowrap px-2.5 text-[14px] font-medium transition-colors after:absolute after:inset-x-2.5 after:-bottom-px after:h-[2px] after:rounded-full after:transition-colors ${
                   isActive ? 'text-ink after:bg-gain' : 'text-muted after:bg-transparent hover:text-ink hover:after:bg-line'
                 }`}
               >
