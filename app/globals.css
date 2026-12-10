@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens as RGB channels so Tailwind opacity modifiers work (bg-ink/5 etc). */
+@layer base {
+  :root {
+    --paper: 247 245 240;   /* #F7F5F0 */
+    --card: 255 255 255;    /* #FFFFFF */
+    --line: 229 226 220;    /* #E5E2DC */
+    --ink: 20 20 20;        /* #141414 */
+    --muted: 82 79 74;
+    --subtle: 122 118 110;
+    --gain-ink: 10 122 18;  /* contrast-safe emerald for text on paper */
+    --loss-ink: 200 36 26;  /* contrast-safe crimson for text on paper */
+    color-scheme: light;
+  }
+
+  .dark {
+    --paper: 11 19 43;      /* #0B132B */
+    --card: 19 30 58;       /* #131E3A */
+    --line: 31 46 84;       /* #1F2E54 */
+    --ink: 244 246 250;     /* #F4F6FA */
+    --muted: 176 186 208;
+    --subtle: 128 141 171;
+    --gain-ink: 0 200 5;    /* #00C805 */
+    --loss-ink: 255 99 90;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+  }
+
+  /* Tabular figures are for Inter numbers only; in Lora 'tnum' widens the word space. */
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+  h1, h2, h3, h4, .font-serif {
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+  }
+
+  ::selection {
+    background: rgb(0 200 5 / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid #00c805;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-card;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em];
+  }
+  .hairline {
+    @apply border-line;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* /studio has its own light/dark switch. Its colours are resolved on <html>, so match <html> to the Studio's
+   outermost card; otherwise it inherits the website theme and text vanishes. */
+html:has(#studio-root [data-scheme='dark']:not([data-scheme] *)) { color-scheme: dark !important; }
+html:has(#studio-root [data-scheme='light']:not([data-scheme] *)) { color-scheme: light !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

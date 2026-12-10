@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 3000,
+      "env": { "TEMP": "D:/.tmp", "TMP": "D:/.tmp", "NEXT_TELEMETRY_DISABLED": "1" }
+    }
+  ]
+}
