@@ -1,21 +1,18 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname, useSearchParams } from 'next/navigation'
-import { ALL, PILLARS, paramToPillar, pillarToParam, type PillarFilter } from '@/lib/pillars'
+import { usePathname } from 'next/navigation'
+import { ALL, PILLARS, pillarFromSlug, sectionHref, type PillarFilter } from '@/lib/pillars'
 
 const OPTIONS: PillarFilter[] = [ALL, ...PILLARS]
 
 export function useActivePillar(): PillarFilter | null {
   const pathname = usePathname()
-  const params = useSearchParams()
-  return pathname === '/' ? paramToPillar(params.get('pillar')) : null
+  if (pathname === '/') return ALL
+  return pillarFromSlug(pathname.match(/^\/section\/([^/]+)/)?.[1]) ?? null
 }
 
-export const hrefFor = (opt: PillarFilter) => {
-  const param = pillarToParam(opt)
-  return param ? `/?pillar=${param}` : '/'
-}
+export const hrefFor = sectionHref
 
 /** Desktop section nav — text links with an emerald rule under the active section. */
 export function CategoryNav() {

@@ -3,7 +3,10 @@ import { StaticPage } from '@/components/StaticPage'
 import { getSettings } from '@/lib/settings'
 import { site } from '@/lib/site'
 
-export const metadata: Metadata = { title: 'Disclaimer', alternates: { canonical: '/disclaimer' } }
+export const metadata: Metadata = {
+  title: 'Disclaimer',
+  description: 'How Capital Moves publishes educational analysis of company finances. Nothing here is investment, tax or legal advice.',
+  alternates: { canonical: '/disclaimer' } }
 
 export default async function DisclaimerPage() {
   const { email } = await getSettings()

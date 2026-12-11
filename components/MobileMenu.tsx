@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ALL } from '@/lib/pillars'
 import type { SiteSettings } from '@/lib/types'
@@ -11,11 +11,10 @@ import { SocialLinks } from './ui/SocialIcon'
 export function MobileMenu({ email, socials }: Pick<SiteSettings, 'email' | 'socials'>) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
-  const params = useSearchParams()
   const active = useActivePillar()
 
-  // Close whenever the route or filter changes.
-  useEffect(() => setOpen(false), [pathname, params])
+  // Close whenever the page changes.
+  useEffect(() => setOpen(false), [pathname])
 
   useEffect(() => {
     if (!open) return

@@ -3,7 +3,10 @@ import { StaticPage } from '@/components/StaticPage'
 import { getSettings } from '@/lib/settings'
 import { site } from '@/lib/site'
 
-export const metadata: Metadata = { title: 'Privacy policy', alternates: { canonical: '/privacy' } }
+export const metadata: Metadata = {
+  title: 'Privacy policy',
+  description: 'How Capital Moves does not ask for personal data and does not track you. Read what little the site and its hosting record.',
+  alternates: { canonical: '/privacy' } }
 
 export default async function PrivacyPage() {
   const { email } = await getSettings()

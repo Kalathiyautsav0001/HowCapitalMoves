@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { PILLARS, PILLAR_DESCRIPTIONS, pillarToParam, type Pillar } from '@/lib/pillars'
+import { PILLARS, PILLAR_DESCRIPTIONS, sectionHref, type Pillar } from '@/lib/pillars'
 import { formatDate } from '@/lib/format'
 
 /** Header block for a single pillar ("section") view of the homepage. */
@@ -61,7 +61,7 @@ export function SectionHero({ pillar, count, lastPublished }: { pillar: Pillar; 
           {others.map((p) => (
             <li key={p}>
               <Link
-                href={`/?pillar=${pillarToParam(p)}`}
+                href={sectionHref(p)}
                 scroll={false}
                 className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-3.5 text-[13px] font-medium text-muted transition-colors hover:border-gain hover:text-ink"
               >

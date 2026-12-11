@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import { HomeFeed, Masthead } from '@/components/HomeFeed'
-import { ArticleCard } from '@/components/ArticleCard'
+import { HomeFeed } from '@/components/HomeFeed'
 import { JsonLd } from '@/components/JsonLd'
 import { getAllPosts, splitLead } from '@/lib/posts'
 import { homeJsonLd } from '@/lib/seo'
@@ -22,21 +20,7 @@ export default async function HomePage() {
   return (
     <div className="container-site pb-8 pt-8 sm:pt-10">
       <JsonLd data={homeJsonLd(settings)} />
-      {/* Static fallback renders the full grid server-side; the client feed then hydrates with filters. */}
-      <Suspense
-        fallback={
-          <>
-          <Masthead pillar="All" count={posts.length} updated={posts[0]?.publishedAt} tagline={settings.tagline} />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {posts.map((p) => (
-              <ArticleCard key={p.slug} post={p} />
-            ))}
-          </div>
-          </>
-        }
-      >
-        <HomeFeed posts={posts} lead={lead} secondary={secondary} tagline={settings.tagline} />
-      </Suspense>
+      <HomeFeed posts={posts} lead={lead} secondary={secondary} tagline={settings.tagline} />
     </div>
   )
 }

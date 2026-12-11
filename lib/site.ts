@@ -1,12 +1,12 @@
 export const site = {
   name: 'How Capital Moves',
   handle: '@HowCapitalMoves',
-  homeTitle: 'How Capital Moves — Cash-flow breakdowns in $ and ₹',
+  homeTitle: 'How Capital Moves: How Companies Make Money, in $ and ₹',
   /** Same words as the X banner and bio. */
   headline: 'Follow the money. Understand the system.',
   tagline: 'Tracing the money behind the world’s biggest companies. Business models, margins, and cash flow, explained visually.',
   description:
-    'How Capital Moves traces the money behind the world’s biggest companies: business models, margins, and cash flow, explained visually, with every figure in US dollars and Indian rupees.',
+    'How the world’s biggest companies make money: business models, margins and cash flow explained visually, with every figure in US dollars and Indian rupees.',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://howcapitalmoves.vercel.app').replace(/\/$/, ''),
   email: 'howcapitalmoves@gmail.com',
   socials: [

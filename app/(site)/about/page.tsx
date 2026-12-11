@@ -1,19 +1,22 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { StaticPage } from '@/components/StaticPage'
-import { PILLARS, pillarToParam } from '@/lib/pillars'
+import { PILLARS, sectionHref } from '@/lib/pillars'
 import { getSettings } from '@/lib/settings'
 import { site } from '@/lib/site'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { description } = await getSettings()
-  return { title: 'About', description, alternates: { canonical: '/about' } }
+  return {
+    title: 'About',
+    description: 'Who is behind How Capital Moves, how every figure is sourced from annual reports and filings, and what each section covers.',
+    alternates: { canonical: '/about' },
+  }
 }
 
 export default async function AboutPage() {
   const settings = await getSettings()
   return (
-    <StaticPage eyebrow="About" title={site.headline} lead={settings.description}>
+    <StaticPage eyebrow="About" title="About How Capital Moves" lead={settings.description}>
       <p>
         Every breakdown on {site.name} starts from primary sources: annual reports, 10-K and 20-F filings, investor presentations and
         regulatory disclosures. We trace how cash enters a business, where it leaks out, and what is left for shareholders, and we put
@@ -24,7 +27,7 @@ export default async function AboutPage() {
       <ul>
         {PILLARS.map((p) => (
           <li key={p}>
-            <Link href={`/?pillar=${pillarToParam(p)}`}>{p}</Link>
+            <Link href={sectionHref(p)}>{p}</Link>
           </li>
         ))}
       </ul>

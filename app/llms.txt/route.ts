@@ -1,4 +1,4 @@
-import { PILLARS, PILLAR_DESCRIPTIONS, pillarToParam } from '@/lib/pillars'
+import { PILLARS, PILLAR_DESCRIPTIONS, sectionHref } from '@/lib/pillars'
 import { getAllPosts } from '@/lib/posts'
 import { getSettings } from '@/lib/settings'
 import { site } from '@/lib/site'
@@ -20,7 +20,7 @@ export async function GET() {
     '',
     '## Sections',
     '',
-    ...PILLARS.map((p) => `- [${p}](${site.url}/?pillar=${pillarToParam(p)}): ${PILLAR_DESCRIPTIONS[p]}`),
+    ...PILLARS.map((p) => `- [${p}](${site.url}${sectionHref(p)}): ${PILLAR_DESCRIPTIONS[p]}`),
     '',
     '## Articles',
     '',

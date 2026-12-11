@@ -28,6 +28,7 @@ export async function POST(req: NextRequest) {
     for (const p of paths) revalidatePath(p)
     // Related-post rails on every article may change too.
     revalidatePath('/blog/[slug]', 'page')
+    revalidatePath('/section/[slug]', 'page')
 
     return NextResponse.json({ revalidated: true, paths, now: Date.now() })
   } catch (err) {

@@ -14,6 +14,22 @@ export function pillarToParam(p: PillarFilter): string | null {
   return p === ALL ? null : p.toLowerCase().replace(/\s+/g, '-')
 }
 
+/** Each section has its own page, so search engines can index it. */
+export const sectionHref = (p: PillarFilter) => {
+  const slug = pillarToParam(p)
+  return slug ? `/section/${slug}` : '/'
+}
+
+export const pillarFromSlug = (slug: string | null | undefined): Pillar | undefined => PILLARS.find((p) => pillarToParam(p) === slug)
+
+/** Google titles for section pages: under 60 characters, with the words people search for. */
+export const SECTION_TITLES: Record<Pillar, string> = {
+  'Financial Statements': 'Financial Statements Explained: Company Earnings Breakdowns',
+  'Payment Mechanics': 'Payment Mechanics: How UPI, Visa and Payments Make Money',
+  'Corporate Strategy': 'Corporate Strategy: Where Big Companies Spend Their Cash',
+  'B2B Empires': 'B2B Empires: How Cloud, IT and Software Giants Make Money',
+}
+
 export function paramToPillar(param: string | null | undefined): PillarFilter {
   if (!param) return ALL
   return PILLARS.find((p) => pillarToParam(p) === param) ?? ALL

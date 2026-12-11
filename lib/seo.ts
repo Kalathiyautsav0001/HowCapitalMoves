@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { parseYouTubeId } from './format'
-import { pillarToParam } from './pillars'
+import { PILLAR_DESCRIPTIONS, SECTION_TITLES, sectionHref, type Pillar } from './pillars'
 import { site } from './site'
 import { faqFromBody } from './faq'
 import type { Post, SiteSettings } from './types'
@@ -31,7 +31,8 @@ export function postMetadata(post: Post, settings: SiteSettings): Metadata {
   const image = shareImage(post, settings)
   const url = `/blog/${post.slug}`
   return {
-    title,
+    // Google shows about 60 characters; drop the site name rather than cut the article title.
+    title: title.length + site.name.length + 3 > 60 ? { absolute: title } : title,
     description,
     alternates: { canonical: seo?.canonicalUrl || url },
     robots: { index: !seo?.noIndex, follow: !seo?.noFollow },
@@ -73,7 +74,7 @@ export function postJsonLd(post: Post, settings: SiteSettings) {
   const image = shareImage(post, settings)
   const crumbs = [
     { name: 'Home', item: site.url },
-    { name: post.pillar, item: `${site.url}/?pillar=${pillarToParam(post.pillar)}` },
+    { name: post.pillar, item: `${site.url}${sectionHref(post.pillar)}` },
     { name: post.title, item: url },
   ]
   return {
@@ -116,6 +117,36 @@ function faqJsonLd(post: Post) {
       mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
     },
   ]
+}
+
+/** Section page: a collection of articles, with breadcrumbs. */
+export function sectionJsonLd(pillar: Pillar, posts: { title: string; slug: string }[]) {
+  const url = `${site.url}${sectionHref(pillar)}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': url,
+        url,
+        name: SECTION_TITLES[pillar],
+        description: PILLAR_DESCRIPTIONS[pillar],
+        inLanguage: 'en',
+        isPartOf: { '@id': `${site.url}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/blog/${p.slug}`, name: p.title })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+          { '@type': 'ListItem', position: 2, name: pillar, item: url },
+        ],
+      },
+    ],
+  }
 }
 
 export function homeJsonLd(settings: SiteSettings) {

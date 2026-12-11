@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import { Logo } from './Logo'
 import { CategoryNav } from './CategoryNav'
 import { MobileMenu } from './MobileMenu'
@@ -44,18 +43,14 @@ export function Header({ settings }: { settings: SiteSettings }) {
 
         <div className="hidden flex-1 items-stretch gap-2 lg:flex">
           <span className="h-5 w-px self-center bg-line" aria-hidden />
-          <Suspense fallback={null}>
-            <CategoryNav />
-          </Suspense>
+          <CategoryNav />
         </div>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
           <SearchModal />
           <ThemeToggle />
           <div className="lg:hidden">
-            <Suspense fallback={null}>
               <MobileMenu email={settings.email} socials={settings.socials} />
-            </Suspense>
           </div>
         </div>
       </div>

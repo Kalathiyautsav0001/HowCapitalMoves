@@ -1,9 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
-import { ALL, PILLAR_DESCRIPTIONS, paramToPillar, type PillarFilter } from '@/lib/pillars'
+import { ALL, PILLAR_DESCRIPTIONS, type PillarFilter } from '@/lib/pillars'
 import { formatDate } from '@/lib/format'
 import { site } from '@/lib/site'
 import { searchPosts } from '@/lib/search'
@@ -47,9 +46,7 @@ export function Masthead({ pillar, count, updated, tagline }: { pillar: PillarFi
   )
 }
 
-export function HomeFeed({ posts, lead, secondary, tagline }: { posts: PostSummary[]; lead?: PostSummary; secondary: PostSummary[]; tagline: string }) {
-  const params = useSearchParams()
-  const pillar = paramToPillar(params.get('pillar'))
+export function HomeFeed({ posts, lead, secondary, tagline, pillar = ALL }: { posts: PostSummary[]; lead?: PostSummary; secondary: PostSummary[]; tagline: string; pillar?: PillarFilter }) {
   const [q, setQ] = useState('')
   const query = useDeferredValue(q).trim()
 

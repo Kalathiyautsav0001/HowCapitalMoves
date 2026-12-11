@@ -9,7 +9,7 @@ import { YouTubeEmbed } from '@/components/YouTubeEmbed'
 import { MetricPill } from '@/components/ui/MetricPill'
 import { PillarTag, PostMeta } from '@/components/ui/PostMeta'
 import { parseYouTubeId } from '@/lib/format'
-import { pillarToParam } from '@/lib/pillars'
+import { sectionHref } from '@/lib/pillars'
 import { getAllSlugs, getPostBySlug, getRelatedPosts } from '@/lib/posts'
 import { postJsonLd, postMetadata } from '@/lib/seo'
 import { getSettings } from '@/lib/settings'
@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: Props) {
               </li>
               <li aria-hidden className="text-line">/</li>
               <li>
-                <Link href={`/?pillar=${pillarToParam(post.pillar)}`} className="hover:underline hover:decoration-gain hover:underline-offset-4" aria-current="page">
+                <Link href={sectionHref(post.pillar)} className="hover:underline hover:decoration-gain hover:underline-offset-4" aria-current="page">
                   <PillarTag pillar={post.pillar} />
                 </Link>
               </li>

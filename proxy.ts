@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { pillarFromSlug, sectionHref } from './lib/pillars'
 
 /**
  * Optional second lock on the private Studio. When STUDIO_BASIC_AUTH
@@ -6,6 +7,12 @@ import { NextResponse, type NextRequest } from 'next/server'
  * Sanity's own login. Public pages are never touched.
  */
 export function proxy(req: NextRequest) {
+  // Old section links (/?pillar=payment-mechanics) move permanently to their own pages.
+  if (req.nextUrl.pathname === '/') {
+    const pillar = pillarFromSlug(req.nextUrl.searchParams.get('pillar'))
+    return pillar ? NextResponse.redirect(new URL(sectionHref(pillar), req.url), 308) : NextResponse.next()
+  }
+
   const creds = process.env.STUDIO_BASIC_AUTH
   if (!creds) return NextResponse.next()
 
@@ -24,4 +31,4 @@ export function proxy(req: NextRequest) {
   })
 }
 
-export const config = { matcher: ['/studio/:path*'] }
+export const config = { matcher: ['/', '/studio/:path*'] }

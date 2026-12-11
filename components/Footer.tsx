@@ -3,7 +3,7 @@ import { Logo } from './Logo'
 import { SocialIcon, SocialLinks } from './ui/SocialIcon'
 import { site } from '@/lib/site'
 import type { SiteSettings } from '@/lib/types'
-import { PILLARS, pillarToParam } from '@/lib/pillars'
+import { PILLARS, sectionHref } from '@/lib/pillars'
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -41,7 +41,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <li><Link href="/" className={linkCls}>Latest</Link></li>
           {PILLARS.map((p) => (
             <li key={p}>
-              <Link href={`/?pillar=${pillarToParam(p)}`} className={linkCls}>{p}</Link>
+              <Link href={sectionHref(p)} className={linkCls}>{p}</Link>
             </li>
           ))}
         </Column>
