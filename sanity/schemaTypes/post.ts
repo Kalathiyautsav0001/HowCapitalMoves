@@ -84,7 +84,7 @@ export const post = defineType({
       initialValue: false,
       description: 'The newest featured post becomes the large lead story.',
     }),
-    defineField({ name: 'keyMetricBadge', title: 'Key metric badge', type: 'string', group: 'card', description: 'e.g. "$10B / ₹84,000 Cr"' }),
+    defineField({ name: 'keyMetricBadge', title: 'Key metric badge', type: 'string', group: 'card', description: 'e.g. "$10B / ₹95,000 Cr"' }),
     defineField({ name: 'readTime', title: 'Read time', type: 'string', group: 'card', description: 'Leave blank to calculate it from the article, or type e.g. "8 min read".' }),
     defineField({
       name: 'excerpt',

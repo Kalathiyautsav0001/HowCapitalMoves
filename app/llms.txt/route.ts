@@ -16,7 +16,7 @@ export async function GET() {
     '',
     `> ${line(settings.description)}`,
     '',
-    `${site.headline} Independent analysis of how large companies earn, spend and keep money. Figures come from company filings and are shown in US dollars and Indian rupees (converted at about ₹84 per $1 unless an article says otherwise). Educational content, not investment advice.`,
+    `${site.headline} Independent analysis of how large companies earn, spend and keep money. Figures come from company filings and are shown in US dollars and Indian rupees (converted at the exchange rate stated in each article). Educational content, not investment advice.`,
     '',
     '## Sections',
     '',

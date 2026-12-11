@@ -19,8 +19,9 @@ export default async function DisclaimerPage() {
       <h2>Figures and conversions</h2>
       <p>
         Numbers are taken from public filings and other sources we believe to be reliable, and are usually rounded. Indian rupee figures
-        are converted from US dollars at a fixed reference rate of ₹84 per $1 unless an article says otherwise, so they will differ from
-        figures reported in rupees at historical exchange rates. Charts, including cash-flow (Sankey) diagrams, simplify the underlying
+        are converted from US dollars at the rate stated in each article, usually the rate when it was written (older articles use ₹84
+        per $1). They will differ from figures reported in rupees at other exchange rates. The rate in the top bar is a daily market rate
+        from public sources, shown for reference only. Charts, including cash-flow (Sankey) diagrams, simplify the underlying
         statements.
       </p>
       <h2>No guarantee</h2>

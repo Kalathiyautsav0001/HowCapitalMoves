@@ -148,7 +148,7 @@ export default async function ArticlePage({ params }: Props) {
         )}
 
         <footer className="mx-auto mt-12 max-w-article border-t border-line pt-6 text-xs leading-relaxed text-subtle">
-          Figures are rounded from public filings and converted at ₹84/$ unless noted. This is educational analysis, not investment advice.
+          Figures are rounded from public filings. Rupee amounts use the exchange rate at the time of writing, as stated in the article (₹84/$ if none is given). This is educational analysis, not investment advice.
         </footer>
       </article>
 

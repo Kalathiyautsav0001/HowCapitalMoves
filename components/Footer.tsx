@@ -75,7 +75,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <div className="container-site flex flex-col gap-2 py-5 text-xs leading-relaxed text-subtle md:flex-row md:items-center md:justify-between md:gap-6">
           <p className="shrink-0">© {year} {site.name}. All rights reserved.</p>
           <p className="md:text-right">
-            Educational analysis, not investment advice. Figures rounded from public filings; ₹ converted at ₹84/$ unless noted.
+            Educational analysis, not investment advice. Figures rounded from public filings; ₹ amounts use the exchange rate stated in each article.
           </p>
         </div>
       </div>

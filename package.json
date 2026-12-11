@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit",
     "test": "node --no-warnings --test tests/*.test.mjs",
     "content:import": "node --no-warnings scripts/export-samples.mjs && node scripts/run.mjs sanity datasets import sample-content.ndjson --dataset production --missing",
-    "fix:spacex": "node scripts/run.mjs sanity exec scripts/fix-spacex-post.mjs --with-user-token"
+    "fix:spacex": "node scripts/run.mjs sanity exec scripts/fix-spacex-post.mjs --with-user-token",
+    "import:drafts": "node scripts/run.mjs sanity exec scripts/import-drafts.mjs --with-user-token",
+    "check:drafts": "node scripts/import-drafts.mjs --check",
+    "import:drafts:key": "node --use-system-ca scripts/import-drafts.mjs"
   },
   "dependencies": {
     "@portabletext/editor": "^8.3.0",
