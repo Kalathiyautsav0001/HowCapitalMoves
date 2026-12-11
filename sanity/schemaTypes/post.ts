@@ -101,6 +101,20 @@ export const post = defineType({
       description: 'Just the ID — e.g. "dQw4w9WgXcQ". A full YouTube URL also works.',
     }),
     defineField({
+      name: 'quickAnswer',
+      title: 'Quick answer (optional)',
+      type: 'text',
+      rows: 3,
+      group: 'body',
+      description:
+        'Answer the article’s main question in 2–3 plain sentences. Shown in a box at the top of the article. Google and AI tools often quote this kind of short answer.',
+      // Warnings only: a reminder, never a reason the blog cannot be published.
+      validation: (r) => [
+        r.custom((v?: string) => (v?.trim() ? true : 'Add a 2–3 sentence quick answer. It shows at the top of the article and helps Google and AI tools.')).warning(),
+        r.max(450).warning('Keep it short: 2–3 sentences.'),
+      ],
+    }),
+    defineField({
       name: 'body',
       type: 'array',
       group: 'body',

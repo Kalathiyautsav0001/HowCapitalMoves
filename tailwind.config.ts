@@ -47,7 +47,7 @@ const config: Config = {
             '--tw-prose-links': 'rgb(var(--ink))',
             '--tw-prose-bold': 'rgb(var(--ink))',
             '--tw-prose-counters': 'rgb(var(--subtle))',
-            '--tw-prose-bullets': 'rgb(var(--subtle))',
+            '--tw-prose-bullets': '#00C805',
             '--tw-prose-hr': 'rgb(var(--line))',
             '--tw-prose-quotes': 'rgb(var(--ink))',
             '--tw-prose-quote-borders': '#00C805',

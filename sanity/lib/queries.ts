@@ -28,6 +28,7 @@ const cardFields = /* groq */ `
 
 const fullFields = /* groq */ `
   ${cardFields},
+  quickAnswer,
   author->{ name, role, bio, url },
   seo { title, description, canonicalUrl, ogTitle, ogDescription, noIndex, noFollow, "ogImage": ogImage.asset->url },
   body[]{

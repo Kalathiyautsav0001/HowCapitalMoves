@@ -47,6 +47,8 @@ export interface PostSeo {
 }
 
 export interface Post extends PostSummary {
+  /** Short direct answer shown at the top of the article. */
+  quickAnswer?: string
   body: PortableTextBlock[] | Array<Record<string, unknown>>
   author?: Author
   seo?: PostSeo

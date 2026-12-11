@@ -111,8 +111,18 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         )}
 
+        {post.quickAnswer && (
+          <aside aria-labelledby="quick-answer" className="mx-auto mt-8 max-w-article rounded-2xl border border-gain/30 bg-gain/[0.07] p-5 sm:p-6">
+            <h2 id="quick-answer" className="eyebrow flex items-center gap-2 font-sans text-gain-ink">
+              <span className="h-1.5 w-1.5 rounded-full bg-gain" aria-hidden />
+              Quick answer
+            </h2>
+            <p className="mt-2.5 text-[16px] leading-relaxed text-ink sm:text-[17px]">{post.quickAnswer}</p>
+          </aside>
+        )}
+
         <div className="mx-auto mt-8 max-w-article">
-          <PortableBody value={post.body as any[]} />
+          <PortableBody value={post.body as any[]} title={post.title} toc />
         </div>
 
         {post.tags && post.tags.length > 0 && (

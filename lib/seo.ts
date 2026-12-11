@@ -89,6 +89,7 @@ export function postJsonLd(post: Post, settings: SiteSettings) {
         articleSection: post.pillar,
         inLanguage: 'en',
         isAccessibleForFree: true,
+        abstract: post.quickAnswer || undefined,
         keywords: post.tags?.length ? post.tags : undefined,
         image: image ? [image.url] : undefined,
         mainEntityOfPage: url,

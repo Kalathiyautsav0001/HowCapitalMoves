@@ -17,7 +17,7 @@ import type { Post, PostSummary } from './types'
 export const REVALIDATE_SECONDS = 300
 const fetchOpts = { next: { revalidate: REVALIDATE_SECONDS, tags: ['post'] } }
 
-const toSummary = ({ body: _body, author: _author, seo: _seo, ...rest }: Post): PostSummary => rest
+const toSummary = ({ body: _body, author: _author, seo: _seo, quickAnswer: _quickAnswer, ...rest }: Post): PostSummary => rest
 const byDateDesc = (a: PostSummary, b: PostSummary) => b.publishedAt.localeCompare(a.publishedAt)
 
 type Raw<T> = T & { textLength?: number | null }
