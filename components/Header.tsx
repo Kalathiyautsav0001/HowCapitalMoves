@@ -42,7 +42,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
           <Logo />
         </div>
 
-        <div className="hidden flex-1 items-stretch gap-1.5 lg:flex">
+        <div className="hidden flex-1 items-stretch gap-2 lg:flex">
           <span className="h-5 w-px self-center bg-line" aria-hidden />
           <Suspense fallback={null}>
             <CategoryNav />

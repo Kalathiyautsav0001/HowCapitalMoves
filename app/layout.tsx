@@ -11,7 +11,7 @@ const lora = Lora({ subsets: ['latin'], variable: '--font-lora', display: 'swap'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { homeTitle, description, shareImage } = await getSettings()
-  const images = shareImage ? { images: [{ url: toShareImage(shareImage), width: 1200, height: 630, alt: site.name }] } : {}
+  const images = { images: [shareImage ? { url: toShareImage(shareImage), width: 1200, height: 630, alt: site.name } : { url: '/og.png', width: 1200, height: 630, alt: site.name }] }
   return {
     metadataBase: new URL(site.url),
     title: { default: homeTitle, template: `%s · ${site.name}` },
@@ -20,7 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: '/', types: { 'application/rss+xml': '/feed.xml' } },
     openGraph: { type: 'website', siteName: site.name, title: site.name, description, url: site.url, locale: 'en_US', ...images },
     twitter: { card: 'summary_large_image', site: site.handle, creator: site.handle, ...images },
-    robots: { index: true, follow: true },
+    robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+    // Google Search Console ownership check. Keep it, or the site loses its verified status.
+    verification: { google: 'RJbcVq9ZDd-Hfc-Mg0dVTc2nkryroqNJyE6xX58hohc' },
   }
 }
 

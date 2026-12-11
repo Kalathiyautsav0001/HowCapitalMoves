@@ -8,5 +8,5 @@ import { dualCurrencyMetric } from './dualCurrencyMetric'
 import { dataPillars } from './dataPillars'
 import { cashFlowBreakdown } from './cashFlowBreakdown'
 
-// `code` comes from its plugin in sanity.config.ts.
+// `code` comes from its plugin in sanity.config.tsx.
 export const schemaTypes = [post, author, siteSettings, seo, divider, table, tableRow, dualCurrencyMetric, dataPillars, cashFlowBreakdown]

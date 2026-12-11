@@ -22,6 +22,7 @@ import { PILLARS } from './lib/pillars'
 import { apiVersion, dataset, projectId } from './sanity/env'
 import { schemaTypes } from './sanity/schemaTypes'
 import { Dashboard } from './sanity/studio/Dashboard'
+import { LogoMark } from './components/LogoMark'
 import { ArchiveAction, StatusBadge, withScheduleLabel } from './sanity/studio/documentActions'
 
 const SETTINGS = 'siteSettings'
@@ -31,6 +32,7 @@ export default defineConfig({
   name: 'howcapitalmoves',
   title: 'How Capital Moves — Admin',
   basePath: '/studio',
+  icon: () => <LogoMark size={22} />,
   projectId: projectId || 'unconfigured',
   dataset,
   schema: { types: schemaTypes },

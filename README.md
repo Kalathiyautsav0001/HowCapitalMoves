@@ -66,7 +66,7 @@ scripts/
   run.mjs                     Starts next/sanity so they also trust Windows certificates
   export-samples.mjs          Turns the built-in articles into an import file
 tests/                        Publishing rules, pasting and links (`npm test`)
-sanity.config.ts              Studio config (basePath /studio)
+sanity.config.tsx              Studio config (basePath /studio)
 sanity.cli.ts
 proxy.ts                      Optional Basic Auth in front of /studio
 next.config.mjs, tailwind.config.ts, postcss.config.mjs, tsconfig.json
@@ -116,7 +116,7 @@ npm start
    NEXT_PUBLIC_SANITY_DATASET=production
    ```
 
-3. In sanity.io/manage → **API → CORS origins**, add `http://localhost:3000` and your production URL (`https://howcapitalmoves.com`), each with **Allow credentials** ticked.
+3. In sanity.io/manage → **API → CORS origins**, add `http://localhost:3000` and your production URL (`https://howcapitalmoves.vercel.app`), each with **Allow credentials** ticked.
 
 4. Restart `npm run dev` and open http://localhost:3000/studio. Sign in with the Sanity account that owns the project.
 
@@ -209,7 +209,7 @@ The four sections are fixed in `lib/pillars.ts`, because menus, URLs and page de
    |---|---|
    | `NEXT_PUBLIC_SANITY_PROJECT_ID` | your project ID |
    | `NEXT_PUBLIC_SANITY_DATASET` | `production` |
-   | `NEXT_PUBLIC_SITE_URL` | `https://howcapitalmoves.com` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://howcapitalmoves.vercel.app` |
    | `SANITY_REVALIDATE_SECRET` | a long random string (below) |
    | `SANITY_API_READ_TOKEN` | Viewer token, for Preview |
    | `STUDIO_BASIC_AUTH` | optional, `user:password` |
@@ -237,7 +237,7 @@ sanity.io/manage → your project → **API → Webhooks → Create webhook**:
 | Setting | Value |
 |---|---|
 | Name | `Vercel revalidate` |
-| URL | `https://howcapitalmoves.com/api/revalidate` |
+| URL | `https://howcapitalmoves.vercel.app/api/revalidate` |
 | Dataset | `production` |
 | Trigger on | Create, Update, Delete |
 | Filter | `_type in ["post", "author", "siteSettings"]` |

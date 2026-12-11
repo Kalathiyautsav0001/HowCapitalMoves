@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { parseYouTubeId } from './format'
 import { pillarToParam } from './pillars'
 import { site } from './site'
+import { faqFromBody } from './faq'
 import type { Post, SiteSettings } from './types'
 
 const SANITY_CDN = 'https://cdn.sanity.io/'
@@ -15,7 +16,7 @@ function shareImage(post: Post, settings: SiteSettings) {
   const yt = parseYouTubeId(post.youtubeId)
   if (yt) return { url: `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`, width: 1280, height: 720, alt: post.title }
   if (settings.shareImage) return { url: toShareImage(settings.shareImage), width: 1200, height: 630, alt: site.name }
-  return null
+  return { url: `${site.url}/og.png`, width: 1200, height: 630, alt: site.name }
 }
 
 /** Editing a scheduled post must not give a "modified" date before it was published. */
@@ -63,7 +64,7 @@ const publisher = (settings: SiteSettings) => ({
   '@id': `${site.url}/#organization`,
   name: site.name,
   url: site.url,
-  logo: { '@type': 'ImageObject', url: `${site.url}/icon.svg` },
+  logo: { '@type': 'ImageObject', url: `${site.url}/logo.png`, width: 512, height: 512 },
   sameAs: settings.socials.map((s) => s.href),
 })
 
@@ -85,6 +86,8 @@ export function postJsonLd(post: Post, settings: SiteSettings) {
         datePublished: post.publishedAt,
         dateModified: modifiedAt(post),
         articleSection: post.pillar,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
         keywords: post.tags?.length ? post.tags : undefined,
         image: image ? [image.url] : undefined,
         mainEntityOfPage: url,
@@ -93,6 +96,7 @@ export function postJsonLd(post: Post, settings: SiteSettings) {
           : { '@type': 'Organization', name: site.name, url: site.url },
         publisher: publisher(settings),
       },
+      ...faqJsonLd(post),
       {
         '@type': 'BreadcrumbList',
         itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
@@ -101,12 +105,25 @@ export function postJsonLd(post: Post, settings: SiteSettings) {
   }
 }
 
+/** The post's "Frequently Asked Questions" section, in the form search engines and AI assistants read answers from. */
+function faqJsonLd(post: Post) {
+  const faq = faqFromBody(post.body)
+  if (faq.length < 2) return []
+  return [
+    {
+      '@type': 'FAQPage',
+      '@id': `${site.url}/blog/${post.slug}#faq`,
+      mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+    },
+  ]
+}
+
 export function homeJsonLd(settings: SiteSettings) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
       publisher(settings),
-      { '@type': 'WebSite', name: site.name, url: site.url, description: settings.description, publisher: { '@id': `${site.url}/#organization` } },
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, inLanguage: 'en', description: settings.description, publisher: { '@id': `${site.url}/#organization` } },
     ],
   }
 }

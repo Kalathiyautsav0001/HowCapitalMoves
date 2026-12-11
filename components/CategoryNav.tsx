@@ -32,7 +32,7 @@ export function CategoryNav() {
                 href={hrefFor(opt)}
                 scroll={false}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex items-center whitespace-nowrap px-2.5 text-[14px] font-medium transition-colors after:absolute after:inset-x-2.5 after:-bottom-px after:h-[2px] after:rounded-full after:transition-colors ${
+                className={`relative flex items-center whitespace-nowrap px-[7px] text-[14px] font-medium transition-colors after:absolute after:inset-x-[7px] after:-bottom-px after:h-[2px] after:rounded-full after:transition-colors ${
                   isActive ? 'text-ink after:bg-gain' : 'text-muted after:bg-transparent hover:text-ink hover:after:bg-line'
                 }`}
               >

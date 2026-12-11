@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { ALL, PILLAR_DESCRIPTIONS, paramToPillar, type PillarFilter } from '@/lib/pillars'
 import { formatDate } from '@/lib/format'
+import { site } from '@/lib/site'
 import { searchPosts } from '@/lib/search'
 import type { PostSummary } from '@/lib/types'
 import { ArticleCard } from './ArticleCard'
@@ -21,7 +22,7 @@ export function Masthead({ pillar, count, updated, tagline }: { pillar: PillarFi
           {isAll ? 'The cash-flow desk' : 'Section'}
         </p>
         <h1 id="page-title" className="mt-3 font-serif text-[34px] font-semibold leading-[1.08] tracking-tight text-ink sm:text-[46px]">
-          {isAll ? 'Follow the money, line by line.' : pillar}
+          {isAll ? site.headline : pillar}
         </h1>
       </div>
       <div className="lg:pb-1.5">

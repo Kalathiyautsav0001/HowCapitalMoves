@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const settings = await getSettings()
   return (
-    <StaticPage eyebrow="About" title="Follow the money, line by line." lead={settings.description}>
+    <StaticPage eyebrow="About" title={site.headline} lead={settings.description}>
       <p>
         Every breakdown on {site.name} starts from primary sources: annual reports, 10-K and 20-F filings, investor presentations and
         regulatory disclosures. We trace how cash enters a business, where it leaks out, and what is left for shareholders, and we put
