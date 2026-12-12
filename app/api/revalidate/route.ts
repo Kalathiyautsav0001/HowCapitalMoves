@@ -1,6 +1,8 @@
 import { revalidatePath } from 'next/cache'
 import { type NextRequest, NextResponse } from 'next/server'
 import { parseBody } from 'next-sanity/webhook'
+import { submitToIndexNow } from '@/lib/indexnow'
+import { site } from '@/lib/site'
 
 /**
  * On-Demand ISR endpoint for the Sanity GROQ webhook.
@@ -30,7 +32,10 @@ export async function POST(req: NextRequest) {
     revalidatePath('/blog/[slug]', 'page')
     revalidatePath('/section/[slug]', 'page')
 
-    return NextResponse.json({ revalidated: true, paths, now: Date.now() })
+    // Tell Bing straight away. A failure here must not fail the revalidation.
+    const indexNow = body.slug ? await submitToIndexNow([`${site.url}/blog/${body.slug}`, site.url]).catch(() => null) : null
+
+    return NextResponse.json({ revalidated: true, paths, indexNow, now: Date.now() })
   } catch (err) {
     console.error('[revalidate]', err)
     return NextResponse.json({ message: 'Error revalidating' }, { status: 500 })

@@ -13,7 +13,8 @@
     "fix:spacex": "node scripts/run.mjs sanity exec scripts/fix-spacex-post.mjs --with-user-token",
     "import:drafts": "node scripts/run.mjs sanity exec scripts/import-drafts.mjs --with-user-token",
     "check:drafts": "node scripts/import-drafts.mjs --check",
-    "import:drafts:key": "node --use-system-ca scripts/import-drafts.mjs"
+    "import:drafts:key": "node --use-system-ca scripts/import-drafts.mjs",
+    "indexnow:all": "node --use-system-ca scripts/indexnow-all.mjs"
   },
   "dependencies": {
     "@portabletext/editor": "^8.3.0",
