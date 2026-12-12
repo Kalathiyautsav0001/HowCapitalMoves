@@ -18,10 +18,17 @@ export function Masthead({ pillar, count, updated, tagline }: { pillar: PillarFi
       <div>
         <p className="eyebrow flex items-center gap-2 text-gain-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-gain" aria-hidden />
-          {isAll ? 'The cash-flow desk' : 'Section'}
+          {isAll ? `${site.name} · The cash-flow desk` : 'Section'}
         </p>
         <h1 id="page-title" className="mt-3 font-serif text-[34px] font-semibold leading-[1.08] tracking-tight text-ink sm:text-[46px]">
-          {isAll ? site.headline : pillar}
+          {isAll ? (
+            <>
+              <span className="sr-only">{site.name}: </span>
+              {site.headline}
+            </>
+          ) : (
+            pillar
+          )}
         </h1>
       </div>
       <div className="lg:pb-1.5">

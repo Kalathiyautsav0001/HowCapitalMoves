@@ -64,7 +64,10 @@ const publisher = (settings: SiteSettings) => ({
   '@type': 'Organization',
   '@id': `${site.url}/#organization`,
   name: site.name,
+  alternateName: ['HowCapitalMoves', 'How Capital Moves blog'],
   url: site.url,
+  slogan: site.headline,
+  description: settings.description,
   logo: { '@type': 'ImageObject', url: `${site.url}/logo.png`, width: 512, height: 512 },
   sameAs: settings.socials.map((s) => s.href),
 })
@@ -155,7 +158,7 @@ export function homeJsonLd(settings: SiteSettings) {
     '@context': 'https://schema.org',
     '@graph': [
       publisher(settings),
-      { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, inLanguage: 'en', description: settings.description, publisher: { '@id': `${site.url}/#organization` } },
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, alternateName: ['HowCapitalMoves', 'How Capital Moves blog'], url: site.url, inLanguage: 'en', description: settings.description, publisher: { '@id': `${site.url}/#organization` } },
     ],
   }
 }
